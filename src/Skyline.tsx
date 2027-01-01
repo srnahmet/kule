@@ -11,7 +11,7 @@ export default function Skyline({ r }) {
   );
   const y = (f) => 12 + ((n - f) * 77) / n;
   // Fan out adjacent nameplates without changing the floor they point to.
-  const gap = 8.6;
+  const gap = Math.min(8.6, 84 / Math.max(1, players.length - 1));
   const labels: number[] = [];
   players.forEach((x, i) =>
     labels.push(Math.max(y(x.floor), i ? labels[i - 1] + gap : 6)),
@@ -107,7 +107,7 @@ export default function Skyline({ r }) {
           <React.Fragment key={x.id}>
             <div
               className="locator"
-              style={{ top: labels[i] + "%", background: colors[x.color] }}
+              style={{ maxHeight: (gap - 0.8) + "%", top: labels[i] + "%", background: colors[x.color] }}
             >
               <span>
                 {icons[x.avatar]} {x.name}

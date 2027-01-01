@@ -288,12 +288,13 @@ details[open] summary:after {
 }
 .avatars {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 9px;
 }
 .avatars button {
-  font-size: 1.7em;
-  padding: 6px;
+  min-width: 0;
+  font-size: min(1.7em, 6.5vw);
+  padding: 6px 0;
 }
 .colors button {
   height: 32px;

@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import {
   levels,
+  maxPlayers,
   icons,
   colors,
   categories,
@@ -117,7 +118,7 @@ function Landing({ send, busy }) {
         <Logo />
         <div className="tagline">
           <MapPin size={19} /> Ankara <i /> <Users size={19} />
-          2–10 oyuncu
+          2–{maxPlayers} oyuncu
         </div>
         <section className="card">
           <h1>Çatıya ilk kim çıkacak?</h1>
@@ -387,7 +388,7 @@ function Lobby({ r, send }) {
       )}
       <section className="card">
         <h2>
-          <Users /> Oyuncular · {r.members.length}/10
+          <Users /> Oyuncular · {r.members.length}/{maxPlayers}
         </h2>
         {!r.members.length && <p>İlk oyuncu bekleniyor…</p>}
         {r.members.map((m) => (

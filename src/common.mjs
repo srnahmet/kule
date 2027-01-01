@@ -25,6 +25,8 @@ export const icons = [
   "🐵",
   "🐻",
   "🐨",
+  "🦉",
+  "🐙",
 ];
 export const colors = [
   "#e33750",
@@ -37,8 +39,11 @@ export const colors = [
   "#543ccd",
   "#8c5127",
   "#c6128c",
+  "#536521",
+  "#784029",
 ];
-export const teams = ["Şimşek", "Yıldız", "Alev", "Dalga", "Çınar"];
+export const maxPlayers = 12;
+export const teams = ["Şimşek", "Yıldız", "Alev", "Dalga", "Çınar", "Kartal"];
 export const stops = (n) =>
   [0.2, 0.5, 0.8].map((p) => Math.min(n - 2, Math.round(n * p)));
 export const defaults = {

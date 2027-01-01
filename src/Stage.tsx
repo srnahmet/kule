@@ -126,7 +126,7 @@ function Celebration() {
 export function PlayCard({ r, send, children }) {
   const frame = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLElement>(null);
-  // Fit exceptional content (10 players, parallel lift results, translated labels)
+  // Fit exceptional content (12 players, parallel lift results, translated labels)
   // to the remaining grid cell after the header and demo controls take their space.
   useLayoutEffect(() => {
     const slot = frame.current!,

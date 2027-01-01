@@ -10,7 +10,7 @@ import {
   X,
 } from "lucide-react";
 import { useDemo } from "./useDemo";
-import { scenarios } from "./common.mjs";
+import { scenarios, maxPlayers } from "./common.mjs";
 import { levels } from "./common.mjs";
 import "./demo.css";
 import { LevelControl, PlayCard } from "./Stage";
@@ -69,7 +69,7 @@ function Setup({ config, close, create, available }) {
           value={c.bots}
           onChange={(e) => set({ ...c, bots: +e.target.value })}
         >
-          {Array.from({ length: 9 }, (_, i) => i + 1)
+          {Array.from({ length: maxPlayers - 1 }, (_, i) => i + 1)
             .slice(c.mode ? 2 : 0)
             .map((n) => (
               <option key={n} value={n}>

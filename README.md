@@ -2,7 +2,7 @@
 
 [Oyunu aç](https://srnahmet.github.io/kule/) · [Botlarla demo masası](https://srnahmet.github.io/kule/?demo=1)
 
-Ankara'da 2–10 kişiyle oynanan bilgi yarışması. Masa kurup bağlantıyı paylaşabilir veya demo masasında botlarla oynayabilirsin.
+Ankara'da 2–12 kişiyle oynanan bilgi yarışması. Masa kurup bağlantıyı paylaşabilir veya demo masasında botlarla oynayabilirsin.
 
 ## Yayın
 
