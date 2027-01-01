@@ -98,7 +98,7 @@ function Rules({ bet = false }) {
       </p>
       {bet && (
         <p>
-          Bahisli Merdiven bir kez oynanır. Sorudan önce seç. Bilirsen +2,
+          Bahisli Merdiven bir kez oynanır. Kategoriye oy vermeden önce seç. Bilirsen +2,
           bilemezsen −1 kat. O tur asansör yok.
         </p>
       )}
@@ -339,7 +339,7 @@ function Options({ r, send }) {
     </>
   );
 }
-function Invite() {
+function Invite({ host }) {
   const [qr, set] = useState(""),
     [copied, copy] = useState(false);
   const invite = url(code);
@@ -354,6 +354,10 @@ function Invite() {
   return (
     <div className="invite">
       <h2>Telefondan katıl</h2>
+      {host && <>
+        <p className="sub">Bu ekran masayı yönetir. Oynamak için QR kodu okut veya ayrı sekmede katıl.</p>
+        <a className="btn" href={invite} target="_blank" rel="noopener"><ExternalLink size={18} /> Oyuncu olarak katıl</a>
+      </>}
       {qr && <img className="qr" src={qr} alt="Davet QR kodu" />}
       <div className="roomCode">{code}</div>
       <button
@@ -383,7 +387,7 @@ function Lobby({ r, send }) {
     <main className={"lobby " + (me ? "phone" : "")}>
       {!me && (
         <section className="card">
-          <Invite />
+          <Invite host={host} />
         </section>
       )}
       <section className="card">
@@ -686,7 +690,7 @@ function Panel({ r, send, left }) {
       {p === "vote" && (
         <>
           <h2>
-            {x?.captain === r.id ? "Kategorini seç" : "Kategori oylaması"}
+            {x?.captain === r.id ? r.vote != null ? "Oy verdin" : "Kategorini seç · Oy değişmez" : "Kategori oylaması"}
           </h2>
           {x?.lift >= 0 && !x.bet && (
             <p>Doğru yanıt verirsen {"ABC"[x.lift]} asansörüne adaysın.</p>
@@ -696,7 +700,7 @@ function Panel({ r, send, left }) {
               <button
                 className={r.vote === i ? "primary" : ""}
                 key={i}
-                disabled={x?.captain !== r.id || r.locks.includes(i)}
+                disabled={r.vote != null || x?.captain !== r.id || r.locks.includes(i)}
                 onClick={() => send("vote", { value: i })}
               >
                 {r.locks.includes(i) ? (
@@ -711,12 +715,12 @@ function Panel({ r, send, left }) {
           <p>
             <Vote size={18} /> {r.count}/{r.racers.length} oy verildi
           </p>
-          {r.s.bet && x && !x.spent && (
+          {r.s.bet && x && !x.spent && (r.vote == null || x.bet) && (
             <button
               disabled={x.bet || x.captain !== r.id}
               onClick={() => send("bet")}
             >
-              {x.bet ? "Bahis oynandı" : "Bahisli Merdiven · +2 / −1"}
+              {x.bet ? "Bahis oynandı" : "Oydan önce bahis · +2 / −1"}
             </button>
           )}
         </>
@@ -1031,3 +1035,4 @@ createRoot(document.getElementById("root")!).render(
     <App />
   ),
 );
+
