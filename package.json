@@ -1,0 +1,41 @@
+{
+  "name": "kule",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "tsc && vite build --base=./",
+    "dev": "npm run build && npm run db && npm start",
+    "db": "wrangler d1 migrations apply KULE_DB --local",
+    "start": "wrangler dev --local --ip 127.0.0.1 --port 8790",
+    "lan": "npm run build && wrangler d1 migrations apply KULE_DB --local --persist-to .wrangler/lan && wrangler dev --local --ip 0.0.0.0 --port 8791 --persist-to .wrangler/lan",
+    "test": "node --test tests/game.test.mjs tests/demo.test.mjs",
+    "test:demo": "node tests/demo-browser.mjs",
+    "test:http": "node tests/http.mjs",
+    "test:browser": "node tests/browser.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/nunito": "^6.0.2",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.182.0",
+    "lucide-react": "^0.562.0",
+    "playwright-core": "^1.58.2",
+    "prettier": "^3.7.4",
+    "qrcode": "^1.5.4",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "three": "^0.182.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.1",
+    "wrangler": "^4.92.0"
+  },
+  "private": true,
+  "devDependencies": {
+    "esbuild": "0.27.7",
+    "jsqr": "^1.4.0",
+    "miniflare": "4.20260515.0",
+    "pngjs": "^5.0.0"
+  }
+}

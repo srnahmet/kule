@@ -1,0 +1,113 @@
+.demoTitle,
+.demoBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.demoTitle {
+  font-weight: 1000;
+  font-size: 1.2em;
+}
+.demoBar {
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 10px 3%;
+  background: #271660;
+  color: #fff;
+  gap: 10px 28px;
+  font-size: 0.92em;
+}
+.demoBar label {
+  cursor: pointer;
+  margin: 0;
+}
+.demoBar button,
+.demoBar select {
+  padding: 8px 11px;
+  font-size: 0.98em;
+  border-radius: 10px;
+  box-shadow: none;
+}
+.demoBar button:first-child {
+  background: var(--yellow);
+}
+.demoBar button:disabled {
+  opacity: 0.55;
+}
+.demoGame {
+  min-height: calc(100svh - 146px);
+}
+.demoSetup {
+  max-width: min(460px, 94vw);
+  max-height: 93svh;
+}
+.demoSetup::backdrop {
+  background: #13083599;
+  backdrop-filter: blur(5px);
+}
+.demoSetup label {
+  justify-content: space-between;
+  margin: 15px 0;
+}
+.demoSetup select {
+  max-width: 62%;
+  padding: 9px;
+}
+.demoSetup .row button {
+  padding: 9px;
+  border-radius: 50%;
+}
+.demoResume {
+  width: 100%;
+  margin-bottom: 15px;
+  background: var(--yellow);
+}
+.autoHint {
+  margin-top: 1em;
+  color: var(--yellow);
+  text-align: center;
+}
+.demoGame .options button:disabled {
+  opacity: 1;
+}
+.demoGame .phase > div[inert] {
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .demoPage header {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 12px;
+  }
+  .demoTitle {
+    display: none;
+  }
+  .demoBar {
+    gap: 10px 14px;
+    font-size: 0.81em;
+  }
+  .demoBar .line {
+    order: 3;
+    gap: 5px;
+  }
+  .demoGame .phase {
+    order: -1;
+  }
+  .demoGame .board {
+    max-height: 50svh;
+  }
+  .demoGame h1 {
+    font-size: 1.32rem;
+  }
+  .demoGame .options button {
+    font-size: 1.04em;
+  }
+  .demoGame .row {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 410px) {
+  .demoPage .pill {
+    display: none;
+  }
+}

@@ -1,0 +1,790 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    750 clamp(16px, 1.15vw, 21px)/1.35 "Nunito Variable",
+    sans-serif;
+  color: #211355;
+  --yellow: #ffda2e;
+  --ink: #211355;
+  --cream: #fffaf1;
+  --lav: #d6d0ff;
+}
+body {
+  min-height: 100svh;
+  background:
+    linear-gradient(#73d9ff55, #fff2da55),
+    url("/ankara.png") right bottom / cover fixed !important;
+}
+button,
+input,
+select,
+.btn {
+  font: inherit;
+  font-weight: 900;
+  border: 0;
+  border-radius: 14px;
+  padding: 0.84em 1.05em;
+  min-width: 0;
+  color: var(--ink);
+  background: var(--cream);
+}
+button,
+.btn,
+summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    filter 0.15s;
+}
+button,
+.btn {
+  box-shadow: 0 3px 0 #cbbef3;
+}
+button:not(:disabled):hover,
+.btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+button:not(:disabled):active {
+  transform: translateY(2px);
+}
+button:disabled {
+  cursor: default;
+}
+button:disabled:not(.options button, .categories button) {
+  opacity: 0.58;
+}
+button.primary,
+button.selected {
+  background: linear-gradient(#ffe75b, #ffcc13);
+  box-shadow: 0 4px 0 #ea910a;
+}
+.big {
+  width: 100%;
+  font-size: 1.18em;
+  margin: 0.9em 0 0.35em;
+}
+input:not([type="checkbox"]) {
+  width: 100%;
+}
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--yellow);
+}
+label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+select {
+  padding: 6px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0.6em 0;
+}
+h1,
+h2,
+h3,
+strong {
+  font-weight: 1000;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+h1 {
+  font-size: clamp(1.55rem, 2.25vw, 2.55rem);
+}
+h2 {
+  font-size: 1.44em;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+h3,
+.info strong {
+  color: var(--yellow);
+}
+p,
+small,
+.sub {
+  color: var(--lav);
+}
+small {
+  display: block;
+  font-size: 0.86em;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.light {
+  padding: 8px 18px;
+  background: #ffffffdd;
+  border-radius: 30px;
+  margin: 20px;
+}
+.card {
+  width: 100%;
+  background: linear-gradient(133deg, #372180, #1c0f50 60%, #1c1356);
+  border: 2px solid #6550ba;
+  box-shadow:
+    0 6px 0 #140941,
+    0 20px 38px #180d5230;
+  color: white;
+  padding: clamp(18px, 2vw, 38px);
+  border-radius: 28px;
+  min-width: 0;
+}
+.card > :first-child,
+details:first-child {
+  margin-top: 0;
+}
+.landing {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: 100svh;
+  padding: 3vh 8% 3vh 0;
+  background: #82ddff;
+  isolation: isolate;
+}
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("/ankara.png") left center/100% 100% no-repeat;
+}
+.menu {
+  width: min(37vw, 550px);
+  text-align: center;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.075em;
+  font-weight: 1000;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  color: #1c1359;
+  text-shadow:
+    0 0.035em #fff,
+    0 0.06em #1094d355;
+  font-size: clamp(68px, 7.5vw, 148px);
+}
+.logo svg {
+  width: 1em;
+  height: 1em;
+  color: #ffda15;
+  filter: drop-shadow(0 0.042em #ec8e05) drop-shadow(0 -0.015em white);
+}
+.tagline {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 0.7em auto 1.7em;
+  font-weight: 950;
+}
+.tagline i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  margin: 0 6px;
+}
+.menu h1 {
+  font-size: clamp(21px, 1.88vw, 32px);
+  margin-bottom: 0.25em;
+}
+.menu .big {
+  font-size: 1.28em;
+}
+.line,
+.row,
+.choices,
+header,
+.pill,
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.line > * {
+  white-space: nowrap;
+}
+.row,
+header {
+  justify-content: space-between;
+}
+.row {
+  margin: 0.85em 0;
+}
+.line strong {
+  min-width: 2ch;
+  text-align: center;
+}
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.86em;
+  color: #dad3ff;
+  margin: 1.35em 0;
+}
+.divider:before,
+.divider:after {
+  content: "";
+  height: 1px;
+  background: #ffffff44;
+  flex: 1;
+}
+.code {
+  letter-spacing: 0.13em;
+  text-align: center;
+}
+details {
+  text-align: left;
+  border-top: 1px solid #ffffff33;
+  padding-top: 1em;
+  margin-top: 1.35em;
+  font-size: 0.95em;
+}
+summary {
+  display: flex;
+  color: #e1dcff;
+  list-style: none;
+  font-weight: 900;
+}
+summary:after {
+  content: "+";
+  font-size: 1.35em;
+}
+details[open] summary:after {
+  content: "−";
+}
+.single {
+  max-width: 490px;
+  margin: auto;
+  padding: 4vh 16px;
+  text-align: center;
+}
+.single .logo {
+  font-size: 65px;
+  margin-bottom: 20px;
+}
+.single h2 {
+  justify-content: center;
+}
+.avatars {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 9px;
+}
+.avatars button {
+  font-size: 1.7em;
+  padding: 6px;
+}
+.colors button {
+  height: 32px;
+  border-radius: 50px;
+  box-shadow: none;
+  color: white;
+}
+.colors button:has(svg) {
+  outline: 3px solid white;
+}
+header {
+  padding: 16px 4%;
+  height: 86px;
+  background: #ddf7fff2;
+  border-bottom: 3px solid white;
+  position: relative;
+  z-index: 1;
+}
+header .logo {
+  font-size: 46px;
+}
+.pill,
+.badge {
+  padding: 0.42em 0.92em;
+  border-radius: 30px;
+  background: var(--ink);
+  color: white;
+  font-weight: 950;
+}
+.pill svg {
+  color: var(--yellow);
+}
+.badge {
+  padding: 0.34em 0.68em;
+  overflow-wrap: anywhere;
+}
+.lobby,
+.game {
+  display: grid;
+  align-items: start;
+  gap: 2vw;
+  padding: 32px 4%;
+  margin: auto;
+  max-width: 1760px;
+  grid-template-columns: 0.84fr 1fr 1.16fr;
+}
+.lobby:has(> .card:nth-child(2):last-child) {
+  grid-template-columns: 1fr 1fr;
+  max-width: 1100px;
+}
+.invite,
+.center {
+  text-align: center;
+}
+.invite h2,
+.center h2 {
+  justify-content: center;
+}
+.qr {
+  width: min(100%, 240px);
+  border-radius: 20px;
+  margin-top: 0.6em;
+}
+.roomCode {
+  font-size: clamp(32px, 3.3vw, 60px);
+  font-weight: 1000;
+  letter-spacing: 0.08em;
+  color: var(--yellow);
+  margin: 6px 0 16px;
+}
+.choices > * {
+  flex: 1;
+  padding: 0.78em 0.25em;
+}
+.sub {
+  font-size: 0.9em;
+  margin-top: 1em;
+}
+.game {
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  min-height: calc(100svh - 86px);
+  padding-block: 20px;
+}
+.phone {
+  display: block;
+  max-width: 610px;
+  min-height: 0;
+  padding: 20px 14px;
+}
+.info {
+  padding-bottom: 0.65em;
+  border-bottom: 1px solid #ffffff38;
+}
+.timer {
+  width: 2.37em;
+  height: 2.37em;
+  display: grid;
+  place-items: center;
+  font-size: 1.32em;
+  font-weight: 1000;
+  border: 4px solid var(--yellow);
+  border-radius: 100%;
+}
+.center .count {
+  font-size: 7em;
+  font-weight: 1000;
+  color: var(--yellow);
+}
+.categories,
+.options {
+  display: grid;
+  gap: 0.8em;
+  margin: 1.25em 0;
+}
+.categories {
+  grid-template-columns: 1fr 1fr;
+}
+.categories button {
+  padding: 0.85em 0.5em;
+}
+.categories button:has(svg) {
+  opacity: 0.48;
+}
+.options button {
+  justify-content: flex-start;
+  text-align: left;
+  font-size: 1.18em;
+  padding: 0.58em 0.8em;
+}
+.options b {
+  display: grid;
+  place-items: center;
+  min-width: 1.85em;
+  height: 1.85em;
+  border-radius: 9px;
+  background: #d6c7ff;
+}
+.options small {
+  color: #3e2b7a;
+}
+.options button.correct {
+  background: #83f4ad;
+  box-shadow: 0 3px #28ad72;
+}
+.phase .lift {
+  margin: 0.8em 0;
+}
+.lift h1 {
+  font-size: 1.26em;
+}
+.lift h3 {
+  margin-bottom: 5px;
+}
+.lift small {
+  margin-bottom: 10px;
+}
+[role="alert"] {
+  position: fixed;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 96%;
+  padding: 0.85em 1.3em;
+  border-radius: 16px;
+  background: #8c1441;
+  color: white;
+  z-index: 5;
+}
+.board {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(#70d5fb, #e1f5ff);
+  height: min(73svh, 46vw);
+  min-height: 360px;
+  box-shadow:
+    0 6px 0 #251f65,
+    0 14px 35px #12073e3d;
+  border: 3px solid white;
+}
+.stage {
+  position: absolute;
+  inset: 0;
+}
+.stage canvas {
+  height: 100%;
+  width: 100%;
+  display: block;
+}
+.floor {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.num,
+.place,
+.names span,
+.skip {
+  position: absolute;
+  font-weight: 1000;
+  color: white;
+  background: var(--ink);
+  padding: 0.28em 0.54em;
+  border-radius: 12px;
+  z-index: 1;
+}
+.num {
+  left: 1%;
+  font-size: 1.38em;
+}
+.place {
+  right: 2%;
+  top: 5%;
+  background: #ffcf25;
+  color: var(--ink);
+}
+.names {
+  position: absolute;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  top: 17%;
+  width: 74%;
+  left: 13%;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.names span {
+  position: relative;
+  box-shadow: 0 2px 3px #140a4430;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.skip {
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0 0.8em;
+}
+.overview .names,
+.compact .names {
+  top: 50%;
+  transform: translateY(-50%);
+  justify-content: center;
+  font-size: 0.88em;
+}
+.overview .num,
+.compact .num {
+  font-size: 0.86em;
+  left: 3%;
+}
+.overview .place,
+.compact .place {
+  top: auto;
+  font-size: 0.76em;
+}
+.overview .names {
+  left: 11%;
+  width: 77%;
+  justify-content: flex-start;
+}
+.overview .floor:nth-child(even) .names {
+  justify-content: flex-end;
+}
+.flat .floor {
+  border-bottom: 4px solid #816b99;
+  background: linear-gradient(transparent, #ffe4c5);
+}
+@media (max-width: 1000px) {
+  .lobby {
+    grid-template-columns: 1fr 1fr;
+  }
+  .lobby > .card:nth-child(3) {
+    grid-column: 1/-1;
+  }
+  .landing {
+    padding-right: 4%;
+  }
+  .menu {
+    width: 42vw;
+  }
+  .board {
+    font-size: 14px;
+  }
+  .names {
+    top: 10%;
+  }
+}
+@media (max-width: 760px) {
+  .landing {
+    display: block;
+    padding: 0 14px 24px;
+    background: linear-gradient(#92e8ff, #b7eaff);
+  }
+  .cover {
+    position: relative;
+    width: calc(100% + 28px);
+    margin-left: -14px;
+    height: min(82vw, 40svh);
+    background-size: auto 100%;
+    background-position: 0% center;
+    mask-image: linear-gradient(black 89%, transparent);
+  }
+  .menu {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .menu .logo {
+    font-size: 56px;
+    margin-top: -0.24em;
+    position: relative;
+  }
+  .tagline {
+    margin: 8px auto 16px;
+  }
+  header {
+    height: 66px;
+    padding: 10px 3%;
+  }
+  header .logo {
+    font-size: 32px;
+  }
+  header .btn,
+  header button,
+  .pill {
+    font-size: 0.8em;
+    padding: 8px;
+  }
+  header .line {
+    gap: 4px;
+  }
+  .game,
+  .lobby,
+  .lobby:has(> .card:nth-child(2):last-child) {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 15px 12px 24px;
+  }
+  .board {
+    height: 52vh;
+    min-height: 330px;
+    width: 100%;
+  }
+  .card {
+    border-radius: 22px;
+  }
+  .lobby .qr {
+    width: 150px;
+  }
+  .phone {
+    display: block;
+  }
+  .phone h1 {
+    font-size: 1.38em;
+  }
+  .phone .options button {
+    font-size: 1.06em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.rooms {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+.rooms > div {
+  flex: 1;
+  background: url("/katlar-v2.png") 0 0/200% 200%;
+}
+.rooms .roof {
+  background-position: 100% 0;
+}
+.rooms .cafe {
+  background-position: 0 100%;
+}
+.rooms .office {
+  background-position: 100% 100%;
+}
+.overview .rooms {
+  display: none;
+}
+.singleFloor {
+  aspect-ratio: 1.7;
+  height: auto;
+  min-height: 0;
+}
+.names {
+  top: 13%;
+}
+.line button,
+.line svg {
+  flex-shrink: 0;
+}
+.landing .code {
+  flex: 1;
+}
+h1,
+h2,
+h3 {
+  font-weight: 950;
+}
+@media (max-width: 760px) {
+  .singleFloor {
+    aspect-ratio: 1.55;
+  }
+}
+.overview {
+  background:
+    linear-gradient(#6fd5ff80, #eefcff33),
+    url("/ankara.png") right center/220% auto;
+}
+.overview .names span {
+  padding: 1px 7px;
+  font-size: clamp(11px, 0.9vw, 15px);
+}
+.names.crowded {
+  gap: 2px;
+  font-size: 0.82em;
+}
+.names.crowded span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 19%;
+}
+.overview .floor:last-child .names {
+  transform: translateY(-72%);
+}
+.overview .floor:first-of-type .names {
+  transform: translateY(-20%);
+}
+.compact .skip {
+  display: none;
+}
+.compact .floor {
+  border-top: 2px solid #302064;
+}
+.compact .place {
+  right: 0;
+  padding: 2px;
+}
+.compact .names {
+  width: 65%;
+}
+.phone .row {
+  flex-wrap: wrap;
+}
+.header button {
+  flex-shrink: 0;
+}
+@media (max-width: 480px) {
+  .phone .line button {
+    padding-inline: 12px;
+  }
+  .phone .line input {
+    flex: 1;
+  }
+}
+.menu .demoLink {
+  margin: 0.8em 0 0;
+  width: 100%;
+  background: #56449c;
+  color: #fff;
+  box-shadow: 0 3px #100a36;
+  border: 1px solid #8f7fd2;
+}
+.menu .demoLink svg {
+  color: var(--yellow);
+}
+@media (max-width: 760px) {
+  header:has(.demoLink) {
+    height: auto;
+    flex-wrap: wrap;
+  }
+  header:has(.demoLink) .line {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  header:has(.demoLink) .btn {
+    font-size: 0.78em;
+  }
+}

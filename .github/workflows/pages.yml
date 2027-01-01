@@ -1,0 +1,45 @@
+name: KULE
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          VITE_API_ORIGIN: ${{ vars.KULE_API_ORIGIN }}
+      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          API: ${{ vars.KULE_API_ORIGIN }}
+        run: |
+          node -e "const u=new URL(process.env.API);if(u.protocol!=='https:'||u.origin!==process.env.API)throw Error('KULE_API_ORIGIN alan adını sonuna / koymadan girin.')"
+          node tests/pages.mjs
+      - uses: actions/upload-pages-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: dist
+  pages:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
+

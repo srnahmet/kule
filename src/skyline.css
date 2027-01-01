@@ -1,0 +1,304 @@
+.game .board.cityMap {
+  container-type: size;
+  background:
+    linear-gradient(#188ee229, #fff6ce33),
+    url("/ankara.png") right bottom/228% 100% no-repeat;
+  font-size: clamp(10px, min(2.48cqw, 2.65cqh), 19px);
+}
+.cityMap .building {
+  position: absolute;
+  left: 37%;
+  width: 25%;
+  top: 12%;
+  bottom: 11%;
+  display: flex;
+  flex-direction: column;
+  background: #235375;
+  border-radius: 14% 14% 0 0 / 3% 3% 0 0;
+  box-shadow: 1.1cqw 1.3cqw 1.25cqw #173e6738;
+}
+.storey {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+  background: linear-gradient(
+    90deg,
+    #ab8066,
+    #ffe5c3 8%,
+    #fff6e4 28%,
+    #fffdf8 64%,
+    #edcfaa 82%,
+    #966b54
+  );
+  border-radius: 10% / 24%;
+  margin-inline: -2%;
+  box-shadow: 0 0.26cqh 0.25cqh #37274544;
+}
+.windows {
+  position: absolute;
+  inset: 0 2% 21%;
+  border-radius: 6% / 22%;
+  background:
+    linear-gradient(
+      90deg,
+      #003960c9,
+      transparent 14%,
+      #ffffff69 32%,
+      transparent 45%,
+      #057d9f29 69%,
+      #ffffff48 80%,
+      #04244fbf
+    ),
+    repeating-linear-gradient(90deg, #22527088 0 2%, transparent 2% 12.5%),
+    linear-gradient(#047197, #53dcec);
+  box-shadow: inset 0 0.28cqh 0.34cqh #04203980;
+}
+.storey:nth-child(4n) .windows {
+  filter: hue-rotate(9deg);
+}
+.storey.service {
+  background: linear-gradient(90deg, #bd6b10, #fff571, #ffb500);
+  z-index: 1;
+}
+.service .windows {
+  background:
+    repeating-linear-gradient(90deg, #98591980 0 2%, transparent 2% 12.5%),
+    linear-gradient(90deg, #bd5d05, #fff090 40%, #ff9500);
+}
+.cabin,
+.liftDoors {
+  background: linear-gradient(
+    90deg,
+    #c3710f,
+    #ffe586 42%,
+    #ab5900 48% 52%,
+    #ffd352 54%,
+    #ed8a07
+  );
+  border: 0.26cqw solid #442256;
+  box-shadow: 0 0 0 0.25cqw #fff0a7;
+  display: grid;
+  place-items: center;
+  border-radius: 0.5cqw;
+}
+.cabin {
+  position: absolute;
+  right: 13%;
+  bottom: 0;
+  width: 21%;
+  height: 6.2cqh;
+}
+.cabin svg,
+.liftDoors svg {
+  width: 100%;
+  height: 65%;
+  stroke-width: 3.5;
+  color: #3d2056;
+}
+.crown {
+  position: absolute;
+  bottom: 100%;
+  left: 9%;
+  width: 82%;
+  height: 3.5cqh;
+  background: linear-gradient(90deg, #0b5863, #42b1c7, #065072);
+  border-radius: 40% 40% 4% 4%;
+  border-top: 0.5cqh solid #fff3d2;
+}
+.crown svg {
+  position: absolute;
+  bottom: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 9cqh;
+  width: 12cqw;
+  color: #d87905;
+  filter: drop-shadow(0 0 0.55cqw #fff8ad);
+  stroke-width: 1.65;
+}
+.foyer {
+  position: absolute;
+  top: 100%;
+  height: 6.8cqh;
+  left: -6%;
+  width: 112%;
+  background: #ffeac7;
+  display: flex;
+  justify-content: space-evenly;
+  border-top: 0.65cqh solid white;
+  padding-top: 0.6cqh;
+  box-shadow:
+    0 0.55cqh #9d755e,
+    0 1.1cqh #ffefd7,
+    0 1.7cqh #b79d8d;
+}
+.foyer > * {
+  width: 20%;
+  background: linear-gradient(#246883, #89d5dd);
+}
+.foyer b {
+  width: 34%;
+  background: linear-gradient(
+    90deg,
+    #c58332,
+    #ffea79 46%,
+    #6b3e19 48% 52%,
+    #ffea79 54%,
+    #ba690b
+  );
+  border: 0.4cqw solid #76451f;
+}
+.skyBlocks {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 19%;
+  display: flex;
+  gap: 0.4%;
+  opacity: 0.65;
+  align-items: end;
+}
+.skyBlocks i {
+  flex: 1;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      #ffffff66 0 0.45cqh,
+      transparent 0.45cqh 1.2cqh
+    ),
+    repeating-linear-gradient(90deg, #dedfd6 0 0.6cqw, #7eafd0 0.6cqw 1.3cqw);
+  box-shadow: 0.7cqw 0 #6694b5;
+}
+.leaders {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-width: 0.38;
+  stroke-linecap: round;
+}
+.cityMap :is(.mapSign, .locator, .mapPawn) {
+  position: absolute;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  font-size: min(2.48cqw, 2.8cqh);
+  font-weight: 1000;
+  color: white;
+  line-height: 1.15;
+  box-shadow:
+    0 0.46cqh #21125347,
+    0 0.55cqh 1.2cqw #19326633;
+}
+.mapSign,
+.locator {
+  border: 0.23cqw solid #ffffffdc;
+  border-radius: 1.65cqw;
+  gap: 0.8cqw;
+}
+.locator {
+  left: 3.5%;
+  width: 25.5%;
+  justify-content: space-between;
+  padding: 0.55cqh 0.65cqw 0.55cqh 1cqw;
+}
+.locator span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.locator b {
+  background: #0003;
+  border-radius: 1cqw;
+  padding: 0.32em;
+  min-width: 2.1em;
+  text-align: center;
+}
+.mapSign {
+  left: 68%;
+  width: 28%;
+  background: #261456;
+  padding: 1.05cqh 1.1cqw;
+  justify-content: center;
+}
+.mapSign > svg,
+.mapSign small svg {
+  height: 1.1em;
+  width: 1.1em;
+  color: #ffd63b;
+}
+.liftSign {
+  justify-content: flex-start;
+  gap: 1.3cqw;
+  background: linear-gradient(135deg, #38237e, #180d46);
+  border-color: #ffe08a;
+}
+.liftSign strong {
+  color: #ffdf45;
+  display: block;
+  letter-spacing: -0.03em;
+}
+.liftSign small {
+  color: white;
+  font-size: 0.91em;
+  margin-top: 0.22em;
+  display: flex;
+  gap: 0.3em;
+}
+.liftDoors {
+  flex: none;
+  width: 5.1cqw;
+  height: 6.6cqh;
+}
+.cityMap .mapPawn {
+  border-radius: 50%;
+  aspect-ratio: 1;
+  justify-content: center;
+  border: 0.18cqw solid white;
+  animation: ride var(--travel) ease-in-out var(--delay) backwards;
+  animation-play-state: var(--running);
+}
+.mapPawn svg {
+  position: absolute;
+  bottom: 90%;
+  width: 100%;
+  height: 100%;
+  color: white;
+  background: #bb7500;
+  border-radius: 50%;
+}
+@keyframes ride {
+  from {
+    top: var(--start);
+  }
+}
+@container (min-aspect-ratio: 3/2) {
+  .cityMap :is(.mapSign, .locator, .mapPawn) {
+    font-size: min(2.5cqw, 4.7cqh);
+  }
+  .cityMap .mapPawn {
+    max-width: 6cqh;
+    font-size: 3.8cqh;
+  }
+  .liftSign small {
+    display: inline;
+    font-size: 0.9em;
+    margin-right: 0.4em;
+  }
+  .liftSign small svg {
+    display: none;
+  }
+  .locator b {
+    padding: 0.08em;
+  }
+  .locator {
+    padding-block: 0.35cqh;
+  }
+  .liftDoors {
+    height: 9cqh;
+  }
+  .mapSign {
+    padding-block: 1cqh;
+  }
+}
